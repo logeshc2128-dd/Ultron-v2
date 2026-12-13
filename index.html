@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="ULTRON personal assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ULTRON</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">U</span><div><div class="brand-name">ULTRON</div><div class="brand-sub">PERSONAL ASSISTANT · V2.0</div></div></div>
+      <div class="topbar-actions">
+        <span class="status"><i></i> LOCAL MODE</span>
+        <button id="historyToggle" class="icon-btn" type="button" aria-label="Command history">🕓</button>
+        <button id="settingsToggle" class="icon-btn" type="button" aria-label="Assistant settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="orb-wrap"><div class="orb"><div class="orb-core">U</div></div></div>
+      <p class="eyebrow">SYSTEM ONLINE</p>
+      <h1>How can I help?</h1>
+      <p class="muted">Your assistant. Your device. Your commands.</p>
+    </section>
+
+    <section class="command-panel">
+      <label for="command">COMMAND CONSOLE</label>
+      <div class="input-row">
+        <input id="command" type="text" placeholder='Try "open YouTube" or "call 9876543210"' autocomplete="off">
+        <button id="send" class="send" type="button" aria-label="Send command">➤</button>
+      </div>
+      <div class="voice-row">
+        <button id="listen" class="voice" type="button"><span>🎙</span> <span id="listenLabel">TAP TO SPEAK</span></button>
+        <span id="voiceSupport" class="tiny">Checking voice support…</span>
+      </div>
+    </section>
+
+    <section class="response-card">
+      <div class="card-heading"><span>ULTRON RESPONSE</span><span class="live-dot"></span></div>
+      <div id="response" class="response" aria-live="polite" data-level="info">ULTRON initialized. Enter a command or tap the microphone.</div>
+      <div id="actions" class="actions"></div>
+    </section>
+
+    <section id="historyPanel" class="panel" hidden>
+      <div class="panel-heading">
+        <span>COMMAND HISTORY</span>
+        <button id="clearHistory" class="text-btn" type="button">CLEAR</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <section id="settingsPanel" class="panel" hidden>
+      <div class="panel-heading"><span>ASSISTANT SETTINGS</span></div>
+      <div class="setting-row">
+        <label for="voiceEnabledToggle">Spoken responses</label>
+        <input type="checkbox" id="voiceEnabledToggle" checked>
+      </div>
+      <div class="setting-row">
+        <label for="languageSelect">Language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="ta">Tamil</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="rateRange">Speech rate</label>
+        <div class="rate-control">
+          <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1">
+          <span id="rateValueLabel" class="tiny">1.00×</span>
+        </div>
+      </div>
+      <p class="tiny settings-note">Tamil voice input and output depend on your device's installed language and speech packs, and may not be available on every phone.</p>
+    </section>
+
+    <section class="quick-section">
+      <div class="section-title">QUICK COMMANDS</div>
+      <div class="quick-grid">
+        <button data-command="open YouTube" type="button">▶<span>YouTube</span></button>
+        <button data-command="open WhatsApp" type="button">◉<span>WhatsApp</span></button>
+        <button data-command="open Gmail" type="button">✉<span>Gmail</span></button>
+        <button data-command="open Settings" type="button">⚙<span>Settings</span></button>
+      </div>
+    </section>
+
+    <section class="capabilities">
+      <div class="section-title">CURRENT CAPABILITIES</div>
+      <div class="cap-row"><span>Voice input / spoken replies</span><b class="tag">BROWSER-DEPENDENT</b></div>
+      <div class="cap-row"><span>Open supported websites / apps</span><b class="tag">READY</b></div>
+      <div class="cap-row"><span>Start a phone call by number</span><b class="tag">READY</b></div>
+      <div class="cap-row"><span>Command history &amp; settings</span><b class="tag">READY</b></div>
+      <div class="cap-row"><span>AI answers / live market data</span><b class="tag">NEXT PHASE</b></div>
+    </section>
+
+    <footer>ULTRON V2.0 · Commands are processed on this device.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
