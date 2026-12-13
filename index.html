@@ -98,6 +98,23 @@
 
     <footer>ULTRON V2.0 · Commands are processed on this device.</footer>
   </main>
-  <script type="module" src="app.js"></script>
+
+  <!--
+    Classic scripts, loaded in dependency order, NOT type="module".
+    This is required so the app runs correctly even opened directly via
+    file:// (e.g. straight from Android's Files app with no server) —
+    ES module scripts are blocked by browser CORS rules under file://.
+    Each file below attaches itself to the shared `ULTRON` namespace;
+    app.js (loaded last) reads everything off that namespace.
+  -->
+  <script src="js/utils.js"></script>
+  <script src="js/intents.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

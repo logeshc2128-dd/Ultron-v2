@@ -2,7 +2,7 @@
 // Cache versioning: bump CACHE_VERSION on every release that changes any
 // cached file. The old cache is deleted on activate, so a version bump is
 // the only step needed to force clients onto the new asset set.
-const CACHE_VERSION = "v2.0.0";
+const CACHE_VERSION = "v2.0.1";
 const CACHE_NAME = "ultron-" + CACHE_VERSION;
 
 const ASSETS = [

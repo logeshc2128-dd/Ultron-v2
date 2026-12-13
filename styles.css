@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer}.send{width:48px;border:0;border-radius:11px;
 footer{text-align:center;color:#666672;font-size:9px;letter-spacing:1px;padding:15px 0}
 @media(min-width:600px){.shell{padding-top:28px}.hero{padding-top:48px}}
 
-/* --- Phase 2.0 additions: topbar icons, history & settings panels --- */
+/* --- v2.0 additions: topbar icons, history & settings panels --- */
 .topbar-actions{display:flex;align-items:center;gap:9px}
 .icon-btn{background:#14141b;border:1px solid var(--line);color:#ff8b8b;border-radius:10px;width:32px;height:32px;display:grid;place-items:center;font-size:14px;line-height:1}
 .icon-btn:active{border-color:var(--red)}
